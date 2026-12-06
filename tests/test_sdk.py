@@ -127,6 +127,29 @@ class TestPerplexitySDK:
         assert sdk.use_openrouter
         assert "error" not in result
 
+    @patch("pplx_research.sdk.requests.post")
+    def test_search_helper_forwards_query_once(self, mock_post):
+        """search() must reach the API instead of colliding with chat()'s query argument."""
+        mock_response = Mock()
+        mock_response.status_code = 200
+        mock_response.json.return_value = {
+            "choices": [{"message": {"content": "Search result"}}],
+            "citations": ["https://example.com"],
+        }
+        mock_post.return_value = mock_response
+
+        sdk = PerplexitySDK(api_key="test-key")
+        result = sdk.search("quantum computing", limit=5, recency="week")
+
+        assert result["choices"][0]["message"]["content"] == "Search result"
+
+        assert mock_post.call_count == 1
+        payload = mock_post.call_args.kwargs["json"]
+        assert payload["messages"] == [{"role": "user", "content": "quantum computing"}]
+        assert payload["limit"] == 5
+        assert payload["search_mode"] == "web"
+        assert payload["search_recency_filter"] == "week"
+
 
 class TestSearchModes:
     """Tests for search mode configurations."""
