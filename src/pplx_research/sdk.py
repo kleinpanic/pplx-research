@@ -296,14 +296,15 @@ class PerplexitySDK:
         Returns:
             Search results with citations
         """
-        payload = {"query": query, "limit": limit}
+        # `query` is already chat()'s first positional argument, so keep it out of kwargs.
+        search_params = {"limit": limit}
         if search_mode:
-            payload["search_mode"] = search_mode.value
+            search_params["search_mode"] = search_mode.value
         if recency:
-            payload["search_recency_filter"] = recency
+            search_params["search_recency_filter"] = recency
 
         # Use sonar model for search
-        return self.chat(query, model="sonar", **payload)
+        return self.chat(query, model="sonar", **search_params)
 
     def stream(self, query: str, model: str = "sonar", **kwargs) -> Generator[dict[str, Any], None, None]:
         """
