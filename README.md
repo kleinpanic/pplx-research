@@ -82,17 +82,22 @@ Scope:
   -s, --site DOMAIN         Constrain to specific domain
   -e, --exclude DOMAIN      Exclude domain (can use multiple times)
   -t, --time-range {hour,day,week,month,year}
-  -r, --region CODE        Country/region code (US, UK, JP)
-  --sources TYPES          academic,news,docs,forums,code,all
+  -r, --region CODE         Country/region code (US, UK, JP)
+  -l, --language CODE       Language filter (ISO 639-1, e.g. en, de, ja)
+  --sources TYPES           academic,news,docs,forums,code,all
 
 Output:
   -f, --format {markdown,json,summary,plain}
-  -d, --depth 1-5          Iteration depth (default: 3)
+  -d, --depth 1-5           Iteration depth (default: 3)
+  --return-images           Include image results
+  --return-related-questions  Include follow-up questions
+  --reasoning-effort {minimal,low,medium,high}  (sonar-reasoning only)
 
 Automation:
-  -a, --auto               Auto-classify query
-  -o, --output PATH        Save to file
-  -q, --quiet              Suppress progress
+  -a, --auto                Auto-classify query
+  -o, --output PATH         Save to file
+  -w, --webhook URL         POST results to a webhook on completion
+  -q, --quiet               Suppress progress
 ```
 
 ## Python API

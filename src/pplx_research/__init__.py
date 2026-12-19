@@ -5,7 +5,7 @@ A versatile research tool supporting multiple modes (quick, deep, synthesis),
 auto-classification, iterative gap analysis, and comprehensive output formats.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.0.2"
 __author__ = "kleinpanic"
 
 from pplx_research.engine import ResearchEngine
