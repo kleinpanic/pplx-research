@@ -296,14 +296,19 @@ class PerplexitySDK:
         Returns:
             Search results with citations
         """
-        payload = {"query": query, "limit": limit}
+        # `query` is passed positionally to chat(); only forward the extra
+        # search parameters as kwargs. Passing it in `params` too would raise
+        # "got multiple values for argument 'query'". The chat/completions
+        # endpoint has no result-count parameter, so `limit` is accepted for
+        # signature compatibility but not sent.
+        params: dict[str, Any] = {}
         if search_mode:
-            payload["search_mode"] = search_mode.value
+            params["search_mode"] = search_mode.value
         if recency:
-            payload["search_recency_filter"] = recency
+            params["search_recency_filter"] = recency
 
         # Use sonar model for search
-        return self.chat(query, model="sonar", **payload)
+        return self.chat(query, model="sonar", **params)
 
     def stream(self, query: str, model: str = "sonar", **kwargs) -> Generator[dict[str, Any], None, None]:
         """

@@ -16,3 +16,12 @@ updates:
     groups:
       pip:
         patterns: ["*"]
+  # MCP server dependencies (mcp/requirements.txt)
+  - package-ecosystem: "pip"
+    directory: "/mcp"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      pip:
+        patterns: ["*"]
